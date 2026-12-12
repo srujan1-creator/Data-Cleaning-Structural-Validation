@@ -1,0 +1,10 @@
+Check,How to test it,Result,Pass?
+No exact duplicate rows,df.duplicated().sum() == 0,0 exact duplicates,Pass
+order_id is unique,df['order_id'].duplicated().sum() == 0,0 duplicate order_ids (1193 unique),Pass
+Every date is in 2025,MIN and MAX of cleaned order_date column,"MIN=2025-01-01, MAX=2025-12-31",Pass
+One spelling per city,df['city'].value_counts(),21 canonical labels (20 cities + Unknown),Pass
+quantity is 1 or more,df['quantity'].min() >= 1,"MIN=1, MAX=5",Pass
+unit_price is a number above 0,pd.to_numeric(df['unit_price']).notna().all() and (df['unit_price'] > 0).all(),"MIN=134.00, MAX=2499.00, nulls=0",Pass
+discount is between 0 and 1 (or 0-100%),MIN and MAX of cleaned discount column (excluding blanks),"MIN=0.00, MAX=0.25, blanks=45",Pass
+rating is 1-5 or blank,"Count non-blank ratings outside [1, 5]","0 invalid ratings (valid 1-5: 842, blanks: 351)",Pass
+Row count adds up,raw rows - removed rows = clean rows,1251 - 58 = 1193,Pass
